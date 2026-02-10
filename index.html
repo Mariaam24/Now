@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SafeGeo Morocco</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+  </head>
+  <body>
+    <header>
+      <h1>SafeGeo Morocco</h1>
+      <p>
+        En cas de séisme, inondation ou forte pluie, trouvez le lieu sûr le plus proche et un chemin recommandé.
+      </p>
+    </header>
+
+    <main>
+      <section class="panel">
+        <h2>Simulation d'alerte</h2>
+
+        <label for="eventType">Type d'alerte</label>
+        <select id="eventType">
+          <option value="earthquake">Séisme</option>
+          <option value="flood">Inondation</option>
+          <option value="heavy_rain">Forte pluie</option>
+        </select>
+
+        <label for="cityPreset">Ville marocaine (option rapide)</label>
+        <select id="cityPreset">
+          <option value="">-- Choisir une ville --</option>
+          <option value="34.0209,-6.8416">Rabat</option>
+          <option value="33.5731,-7.5898">Casablanca</option>
+          <option value="34.0331,-5.0003">Fès</option>
+          <option value="31.6346,-8.0082">Marrakech</option>
+          <option value="30.4278,-9.5981">Agadir</option>
+          <option value="35.7676,-5.7998">Tanger</option>
+          <option value="34.6814,-1.9086">Oujda</option>
+          <option value="27.1504,-13.1991">Laâyoune</option>
+        </select>
+
+        <div class="coords">
+          <div>
+            <label for="lat">Latitude</label>
+            <input id="lat" type="number" step="0.0001" placeholder="ex: 33.5731" />
+          </div>
+          <div>
+            <label for="lng">Longitude</label>
+            <input id="lng" type="number" step="0.0001" placeholder="ex: -7.5898" />
+          </div>
+        </div>
+
+        <button id="findSafeBtn">Trouver un lieu sûr</button>
+
+        <div id="result" class="result" aria-live="polite"></div>
+      </section>
+
+      <section class="map-panel">
+        <h2>Carte des centres de sécurité (Maroc)</h2>
+        <div id="map"></div>
+      </section>
+    </main>
+
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+    <script src="app.js" type="module"></script>
+  </body>
+</html>
